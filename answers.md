@@ -137,9 +137,15 @@ This implies that the total waiting time $W(S') < W(S)$.
 
 (i) *Maximum (linear) Span*
 
-To show the maximum span, we can select the Factorial problem:
+To show the maximum span, we can select two problems:
+- Factorial problem
+- Fibonacci problem
 
-$n! = n \cdot (n-1)!$ where $0! = 1$
+*Factorial problem:*
+
+We know that, to find the factorial of $n$:
+
+$n! = n \cdot (n-1)!$, where $0! = 1$
 
 *Recurrence*:
 
@@ -155,7 +161,31 @@ $F(n) \to F(n-1) \to F(n-2) \dots F(1) \to F(0)$
 
 As each computation depends on the previous one, no parallelism is possible. So span is $O(n)$. 
 
-Fibonacci sequence $(Fib(n) = Fib (n-1) + Fib (n-2))$ is also example of linear span. 
+*Fibonacci problem:* 
+
+To find the Fibonacci sequence, we use
+
+ $(Fib(n) = Fib (n-1) + Fib (n-2))$ where $Fib(0) = 0$ and $Fib(1) = 1.$
+
+*Recurrence:*
+
+$Fib(n) = Fib(n-1) + Fib(n-2)$
+
+$Fib(n-1) = Fib(n-2) + Fib(n-3)$
+
+Base case: $Fib(0) = 0$, $Fib(1) = 1$
+
+
+Even though the recurrence has two subproblems, the longest dependency chain comes from repeatedly following the leftmost branch:
+
+$Fib(n) \to Fib(n-1) \to Fib(n-2) \to \dots \to Fib(1) \to Fib(0)$
+
+This forms a linear sequence of dependencies because each Fibonacci value depends on the previous one in this chain.  
+Even though some branches can be computed in parallel, this longest chain cannot be parallelized. 
+So, the span is: $O(n)$
+
+
+
 
 
 (ii) *Logarithmic Span*
